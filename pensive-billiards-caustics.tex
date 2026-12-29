@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Caustics near the boundary of pensive billiards},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\R}{\mathbb{R}}
+\title{Caustics near the boundary of pensive billiards}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a pensive billiard the ball slides along the boundary, by a distance depending on the angle of incidence, before it is reflected. Drivas, Glukhovskiy and Khesin introduced these systems and asked whether there is a version of Lazutkin's theorem for them. We prove one for smooth strictly convex tables and delays which are smooth up to grazing incidence. If an averaged curvature has no zero, then invariant curves accumulate at the boundary of the phase space, and the flights starting on each of them are tangent to a strictly convex caustic near the wall. This covers every delay which is smooth in the cosine of the angle, such as that of a small vortex dipole. No arithmetic condition is placed on the limiting length of the slide. The proof averages an iterate whose length is of the order of the reciprocal of the angle.
+\end{abstract}
+\noindent\textbf{Keywords.} Pensive billiards; caustics; Lazutkin's theorem; invariant curves; KAM theory; point vortices.
+
+\noindent\textbf{MSC 2020.} 37C83; 37E40; 37J40.
+
+\section{Introduction}\label{s:intro}
+Drivas, Glukhovskiy and Khesin \cite{DGK} defined the pensive billiard: the ball moves along a chord, hits the boundary, travels along the boundary for a distance which depends on the angle of incidence, and only then leaves, at the angle it would have had at the point of impact. The motion of a small dipole of point vortices in a bounded domain is described by such a system, and so are geodesics on certain surfaces in space. Among the open problems of \cite{DGK} is whether there is a version of Lazutkin's theorem, according to which a smooth strictly convex billiard has caustics accumulating at the boundary \cite{Lazutkin,Douady}. We answer it for delays which are smooth up to grazing incidence. The symbols are listed in the \hyperref[app:notation]{table at the end}.
+
+\subsection{The map}
+\leavevmode\phantomsection\label{par:table}%
+Let $D\subset\R^2$ be a bounded domain whose boundary is a closed $C^\infty$ curve of positive curvature and of length $L$. Let $x(s)$, $s\in\R/L\mathbb Z$, be its counterclockwise parametrization by arclength, $\tau(s)$ the direction angle of the tangent $x'(s)$, $\kappa(s)=\tau'(s)>0$ the curvature and $\rho(s)=1/\kappa(s)$ the radius of curvature.
+
+\leavevmode\phantomsection\label{par:map}%
+A point $(s,a)$ of the phase space $\R/L\mathbb Z\times(0,\pi)$ stands for a flight which starts at $x(s)$ in the direction $\tau(s)+a$. The flight ends at a point $x(s_1)$, where the reflected direction is $\tau(s_1)+a_1$ with $a_1\in(0,\pi)$. A delay is a function $\lambda$ on $(0,\pi)$, and the pensive billiard map is
+\begin{equation}\label{e:map}
+T(s,a)=\bigl(s_1+\lambda(a_1),\,a_1\bigr).
+\end{equation}
+We assume throughout that on some interval $(0,a_*)$ the delay is the restriction of a $C^\infty$ function on $[0,a_*)$, and we write $\lambda(0)$ and $\lambda'(0)$ for its value and derivative at $0$. Nothing is assumed about $\lambda$ away from grazing incidence.
+
+\leavevmode\phantomsection\label{par:K}%
+Put $\theta=s/L\in\T=\R/\mathbb Z$ and
+\begin{equation}\label{e:kK}
+\alpha=\frac{\lambda(0)}{L},\qquad k(\theta)=\frac{2\rho(L\theta)+\lambda'(0)}{L},\qquad K(\theta)=\lim_{m\to\infty}\frac1m\sum_{j=0}^{m-1}k(\theta+j\alpha).
+\end{equation}
+If $\alpha$ is irrational, then $K$ is the constant $\frac1L\bigl(\lambda'(0)+\frac2L\int_0^L\rho\,ds\bigr)$. If $\alpha=p/q$ with coprime integers $p$ and $q\ge1$, then $K(\theta)=\frac1q\sum_{j=0}^{q-1}k(\theta+j/q)$.
+
+\subsection{Results}
+\begin{theorem}\label{t:main}
+Suppose that $K$ has no zero. Then there are constants $0<c<C$ and $h_0>0$, depending on $D$ and $\lambda$, such that for every $h\in(0,h_0)$ there is a $C^2$ function $g_h$ on $\R/L\mathbb Z$ with $ch\le g_h\le Ch$ and the following properties.
+\begin{enumerate}
+\item[\textup{(i)}] The curve $\mathcal C_h=\{(s,g_h(s))\}$ is invariant under $T$, and $T$ on $\mathcal C_h$ is topologically conjugate to an irrational rotation of the circle.
+\item[\textup{(ii)}] The directed lines through $x(s)$ in the direction $\tau(s)+g_h(s)$ are the tangent lines of a closed strictly convex $C^2$ curve $\Gamma_h\subset D$, and each flight starting on $\mathcal C_h$ touches $\Gamma_h$ at an interior point of the flight.
+\item[\textup{(iii)}] The distance from any point of $\Gamma_h$ to $\partial D$ is between $ch^2$ and $Ch^2$.
+\end{enumerate}
+\end{theorem}
+
+In words, at every small scale $h$ there is a caustic whose depth below the wall is of order $h^2$. So $\Gamma_h$ is a caustic: a flight tangent to it in the counterclockwise sense is followed, after the slide, by another one. The hypothesis on $K$ holds whenever $2\rho+\lambda'(0)$ has no zero. When $\alpha$ is irrational it is a condition on a single number, $\lambda'(0)\ne-\frac2L\int_0^L\rho\,ds$.
+
+\begin{corollary}\label{c:erg}
+Under the hypothesis of Theorem~\ref{t:main}, $T$ has invariant closed curves, not homotopic to a point, in every neighbourhood of the side $a=0$ of the phase space. If $\lambda$ is $C^\infty$ on $(0,\pi)$, then $T$ is not ergodic for its invariant measure $\sin a\,ds\,da$.
+\end{corollary}
+
+\leavevmode\phantomsection\label{par:examples}%
+\textbf{Examples.} For $\lambda=0$ we have the classical billiard, $K=2\rho/L$, and Lazutkin's theorem gives much more, namely caustics for a set of parameters of positive measure \cite{Lazutkin}. If $\lambda(a)$ is a smooth function of $\cos a$, then $\lambda'(0)=0$ and $K>0$ on every table. This covers the vortex billiard, whose delay is a constant multiple of $1-\cos a/\sqrt{1+\cos^2a}$ \cite{DGK}: it has caustics near the wall on every smooth strictly convex table. In the disc, every nondegenerate pensive billiard has concentric circles as caustics \cite[Proposition~2.19]{DGK}. Applying Theorem~\ref{t:main} to the mirror image of $D$ with the delay $a\mapsto-\lambda(\pi-a)$ gives the corresponding statement near $a=\pi$, for delays which are smooth up to $\pi$.
+
+\paragraph{Related work.}
+The smoothness of the delay at grazing incidence cannot simply be dropped. The delay of the puck (or coin) billiard is a multiple of $\cot a$, which is unbounded. Barbieri and Clarke \cite{BC} showed that for a non-circular table and a sufficiently large multiple there is no invariant essential curve near the boundary of the phase space, while for real-analytic tables, when the multiple is small or the table nearly circular, there are invariant curves close to the boundary which do not accumulate on it. They name the extension to other delays as a goal. In the classical case Douady \cite{Douady} later reduced the smoothness which is required. We have not found Theorem~\ref{t:main} in the literature.
+
+\paragraph{Method.}
+Near $a=0$ the map $T$ is a perturbation of the rotation $\theta\mapsto\theta+\alpha$, not of the identity (Section~\ref{s:near}). If $a$ is of order $h$, then after about $1/h$ steps the change of $a$ is of order $h$ and the dependence of the angle $\theta$ on $a$ is of order one. An averaging argument which uses no property of $\alpha$ shows that this iterate is close to an integrable twist map in every $C^r$ norm (Sections~\ref{s:av} and~\ref{s:iterate}). Herman's theorem applies to it with a fixed rotation number, and an area argument returns from the iterate to the map itself (Section~\ref{s:proof}). Open problems are collected in Section~\ref{s:open}.
+
+\section{The map near grazing incidence}\label{s:near}
+In this section $T$ is expanded to second order at $a=0$. We write $F$ for the map $T$ in the coordinates $(\theta,a)$. The constants in the symbols $O(\cdot)$ depend only on $D$ and $\lambda$, and $o(\cdot)$ always refers to the limit $h\to0$.
+
+\begin{lemma}\label{l:near}
+There are $a_0>0$ and smooth functions $r_1,r_2$ on $\T\times[0,a_0)$ such that for $0<a<a_0$
+\begin{equation}\label{e:near}
+F(\theta,a)=\Bigl(\theta+\alpha+k(\theta)a+a^2r_1(\theta,a),\ \ a-\tfrac13k'(\theta)a^2+a^3r_2(\theta,a)\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:chord}%
+For a flight of arclength $\sigma=s_1-s$ the chord is $x(s+\sigma)-x(s)=\sigma\int_0^1x'(s+t\sigma)\,dt$. Let $\xi(s,\sigma)$ be the angle from $x'(s)$ to the vector $\int_0^1x'(s+t\sigma)\,dt$. It is smooth for small $\sigma$, including $\sigma=0$, and an expansion of the integral gives
+\[
+\xi(s,\sigma)=\tfrac12\kappa(s)\sigma+\tfrac16\kappa'(s)\sigma^2+O(\sigma^3).
+\]
+Since $\kappa>0$, the equation $\xi(s,\sigma)=a$ has a unique small solution $\sigma(s,a)$, which is smooth in $(s,a)$ and satisfies $\sigma=2a/\kappa-4\kappa'a^2/(3\kappa^3)+O(a^3)$. The angle of incidence is
+\[
+a_1=\tau(s+\sigma)-\tau(s)-a=\kappa\sigma+\tfrac12\kappa'\sigma^2-a+O(\sigma^3)=a+\frac{2\kappa'}{3\kappa^2}a^2+O(a^3),
+\]
+that is, $a_1=a-\frac23\rho'(s)a^2+O(a^3)$, and $s_1=s+2\rho(s)a+O(a^2)$. Adding $\lambda(a_1)=\lambda(0)+\lambda'(0)a+O(a^2)$ to $s_1$, dividing by $L$ and using $k'(\theta)=2\rho'(L\theta)$ gives \eqref{e:near}. All functions are smooth up to $a=0$, so the remainders have the stated form.
+\end{proof}
+
+\leavevmode\phantomsection\label{par:area}%
+The map $F$ preserves the measure $d\mu=\sin a\,ds\,da$: the billiard map $(s,a)\mapsto(s_1,a_1)$ does, and so does the shift $(s_1,a_1)\mapsto(s_1+\lambda(a_1),a_1)$; see \cite[Theorem~2.3]{DGK}. It extends to $a=0$ as the rotation $\theta\mapsto\theta+\alpha$, and, shrinking $a_0$, it is a homeomorphism of $\T\times[0,a_0)$ onto its image.
+
+\section{Averaging}\label{s:av}
+The following statement is a form of the averaging method in which the fast variable is a rotation with no condition on its angle. Let $U\subset\R^d$ be open and $V:\T\times U\to\R^d$ smooth, and let $R_h:\T\times U\to\R^d$, $0<h\le h_*$, be smooth in the second variable, with every derivative in that variable bounded on compact subsets of $U$ uniformly in $h$ and in the first variable; on a given compact subset of $U$ it is enough that $R_h$ be defined for small $h$.
+
+\leavevmode\phantomsection\label{par:W}%
+Let $\alpha\in\R$. The averages $\frac1m\sum_{j=i}^{i+m-1}V(j\alpha,z)$ converge as $m\to\infty$ to a smooth vector field $W(z)$, uniformly in the starting index $i$ and locally uniformly in $z$: for rational $\alpha$ this is clear from periodicity, and for irrational $\alpha$ it is Weyl's equidistribution theorem, with $W(z)=\int_\T V(\omega,z)\,d\omega$.
+
+\begin{lemma}\label{l:av}
+Let $Z_0=z_0$ and $Z_{j+1}=Z_j+hV(j\alpha,Z_j)+h^2R_h(j\alpha,Z_j)$. Let $Q\subset U$ be compact and $t>0$ such that the solution $\Phi^\varsigma(z_0)$ of $z'=W(z)$, $z(0)=z_0$, is defined for $0\le\varsigma\le t$ whenever $z_0\in Q$.
+\begin{enumerate}
+\item[\textup{(a)}] For small $h$ the points $Z_j$, $j\le t/h$, are defined, and $\max_{j\le t/h}|Z_j-\Phi^{jh}(z_0)|\to0$ as $h\to0$, uniformly for $z_0\in Q$.
+\item[\textup{(b)}] Let $t_h\le t$ with $t_h\to t'$, and let $N=\lfloor t_h/h\rfloor$. As functions of $z_0$, $Z_N\to\Phi^{t'}$ in $C^r(Q)$ for every $r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\leavevmode\phantomsection\label{par:block}%
+(a) Let $Q_0=\{\Phi^\varsigma(z_0):z_0\in Q,\ 0\le\varsigma\le t\}$ and let $Q_1\subset U$ be a closed $\delta$-neighbourhood of $Q_0$. Let $M$ bound $|V|$ and $|R_h|$ on $Q_1$ and let $\Lambda$ be a Lipschitz constant there for $W$ and for $V$ in the second variable. Let $j\le t/h$ be such that $Z_i\in Q_1$ for all $i<j$. Then $|Z_{i+1}-Z_i|\le2Mh$ for small $h$, so
+\[
+Z_j=z_0+h\sum_{i<j}V(i\alpha,Z_i)+O(h).
+\]
+Cut the indices below $j$ into blocks of length $m=\lceil h^{-1/2}\rceil$ and one shorter block. In a block starting at the index $b$ we have $V(i\alpha,Z_i)=V(i\alpha,Z_b)+O(mh)$, so the block sum of $V(i\alpha,Z_i)$ is $mW(Z_b)+o(m)+O(m^2h)$, which in turn is the block sum of $W(Z_i)$ up to $o(m)+O(m^2h)$. There are at most $t/(mh)$ full blocks, and the last block contributes $O(m)$. Hence
+\[
+Z_j=z_0+h\sum_{i<j}W(Z_i)+\zeta_h,
+\]
+where $|\zeta_h|$ is bounded by a quantity which tends to $0$ with $h$. The Euler sums of the exact solution satisfy $\Phi^{jh}(z_0)=z_0+h\sum_{i<j}W(\Phi^{ih}(z_0))+O(h)$. So $\Delta_j=|Z_j-\Phi^{jh}(z_0)|$ obeys $\Delta_j\le h\Lambda\sum_{i<j}\Delta_i+o(1)$, and the discrete Gronwall inequality gives $\Delta_j\le o(1)e^{\Lambda t}$. For small $h$ this is less than $\delta/2$, so $Z_j\in Q_1$. By induction on $j$ the estimate holds for all $j\le t/h$.
+
+\leavevmode\phantomsection\label{par:jets}%
+(b) Differentiate the recursion $r$ times in $z_0$. The collection $\widehat Z_j=(Z_j,DZ_j,\dots,D^rZ_j)$ satisfies a recursion of the same form: its main term is obtained from $V$ by the chain rule, and its remainder from $R_h$. The average over the rotation commutes with these differentiations, so the averaged equation is the system satisfied by $(\Phi^\varsigma,D\Phi^\varsigma,\dots,D^r\Phi^\varsigma)$. Its solutions exist as long as $\Phi^\varsigma$ does, because it is linear in the derivatives of highest order at each level. Apply \textup{(a)} to it.
+\end{proof}
+
+\section{The iterate of length of order \texorpdfstring{$1/h$}{1/h}}\label{s:iterate}
+\leavevmode\phantomsection\label{par:coords}%
+Assume that $K$ has no zero, and let $\epsilon\in\{1,-1\}$ be its sign. Note that $K$ is smooth and $K(\theta+\alpha)=K(\theta)$. Set
+\[
+J_0=\int_0^1|K|^{-2/3},\qquad u(\theta)=\frac1{J_0}\int_0^\theta|K|^{-2/3}.
+\]
+Then $u$ is a diffeomorphism of $\T$. It also satisfies $u(\theta+\alpha)=u(\theta)+\alpha$: the function $u(\theta)-\theta$ is periodic, its increment over $\alpha$ has derivative zero because $K$ has period $\alpha$, and the increment has mean zero. For $h>0$ define $\Psi_h(\theta,a)=(u(\theta),I)$ with $I=a|K(\theta)|^{1/3}/h$, and let $N=\lfloor J_0/h\rfloor$.
+
+\begin{proposition}\label{p:iterate}
+There are $B>0$ and $h_0>0$ such that for $0<h<h_0$ the following holds with $A=\T\times[1,5]$. If $(u,I)\in A$ and $(\theta,a)=\Psi_h^{-1}(u,I)$, then the points $F^j(\theta,a)$, $j\le2J_0/h$, are defined and have second coordinate at most $Bh$. Moreover, $E_h=\Psi_h\circ F^N\circ\Psi_h^{-1}$ satisfies
+\begin{equation}\label{e:model}
+E_h(u,I)=(u+N\alpha+\epsilon I,\;I)+e_h(u,I),\qquad e_h\to0\ \text{ in }C^r(A)\text{ for every }r.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write $(\theta_j,a_j)=F^j(\theta,a)$, $a_j=hy_j$ and $x_j=\theta_j-j\alpha$. By \eqref{e:near}, the pair $z_j=(x_j,y_j)$ satisfies the recursion of Lemma~\ref{l:av} with
+\[
+V\bigl(\omega,(x,y)\bigr)=\Bigl(k(x+\omega)\,y,\ -\tfrac13k'(x+\omega)\,y^2\Bigr),
+\]
+\[
+R_h\bigl(\omega,(x,y)\bigr)=\bigl(y^2r_1(x+\omega,hy),\ y^3r_2(x+\omega,hy)\bigr),
+\]
+on $U=\R\times(0,\infty)$. The averaged equation is $x'=K(x)y$, $y'=-\frac13K'(x)y^2$. Since $\epsilon K=|K|$, the derivative of $y|K(x)|^{1/3}$ along a solution is $-\frac13K'y^2|K|^{1/3}+\frac13K'y^2|K|^{1/3}=0$, and $u(x)'=|K(x)|^{-2/3}K(x)\,y/J_0=\epsilon\,y|K(x)|^{1/3}/J_0$. So in the variables $(u,I)$ its flow is $(u,I)\mapsto(u+\epsilon\varsigma I/J_0,\,I)$, defined for all times. Lemma~\ref{l:av}\textup{(a)} with $t=2J_0$ gives the first assertion. Lemma~\ref{l:av}\textup{(b)} with $t_h=J_0$ shows that
+\[
+\bigl(u(x_N),\,y_N|K(x_N)|^{1/3}\bigr)\to(u+\epsilon I,\,I)\quad\text{in }C^r.
+\]
+Finally $\theta_N=x_N+N\alpha$, so $u(\theta_N)=u(x_N)+N\alpha$ and $K(\theta_N)=K(x_N)$.
+\end{proof}
+
+\section{Invariant curves and caustics}\label{s:proof}
+\leavevmode\phantomsection\label{par:herman}%
+We use Herman's invariant curve theorem in the form given in \cite[Section~3.6]{LMS}, after \cite{Herman}. Let $\gamma$ be a badly approximable number and $G(u,w)=(u+\gamma+w,\,w+\eta(u,w))$ an embedding of $\T\times[-\frac12,\frac12]$ into $\T\times\R$, such that every simple closed curve in the domain which is homotopic to $w=0$ meets its image. If the derivatives of $\eta$ of orders $1$ to $4$ are small enough, depending on $\gamma$, then there is $\psi\in W^{3,2}(\T)$, small in that space with those derivatives, such that the graph $w=\psi(u)$ is mapped by $G$ into itself and the induced circle map has rotation number $\gamma$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+The proof applies Herman's theorem to the iterate $E_h$, shows that the curve obtained in this way is invariant under $F$ itself, and then computes the envelope of the flights.
+
+\leavevmode\phantomsection\label{par:twist}%
+\emph{A twist map.} Fix $\gamma=(\sqrt5-1)/2$ and let $n$ be the integer for which $c_h=\epsilon(\gamma+n-N\alpha)$ lies in $[2,3)$. Take the lift of $E_h$ given by \eqref{e:model} and define $w=E_h^{(1)}(u,I)-u-\gamma-n$, where $E_h^{(1)}$ is the first component. By \eqref{e:model}, $w=\epsilon(I-c_h)+e_h^{(1)}(u,I)$, so for small $h$ the map $\Theta_h(u,I)=(u,w)$ is a diffeomorphism of $A$ whose image contains $\T\times[-\frac34,\frac34]$. Set $G_h=\Theta_h\circ E_h\circ\Theta_h^{-1}$ on $\T\times[-\frac12,\frac12]$. The first component of $G_h(u,w)$ is $u+\gamma+w$ modulo $1$, by the definition of $w$, and by \eqref{e:model} the second is $w+\eta_h(u,w)$ with $\eta_h\to0$ in $C^4$.
+
+\leavevmode\phantomsection\label{par:inter}%
+\emph{Curves meet their images.} For a simple closed curve $\mathcal C$ in $\T\times(0,a_0)$ homotopic to $a=0$, let $\mathcal B(\mathcal C)$ be the region between $a=0$ and $\mathcal C$. Suppose that $\mathcal C$ lies in $\Psi_h^{-1}(A)$. By Proposition~\ref{p:iterate} the curves $F^j\mathcal C$, $j\le2J_0/h$, lie where $a\le Bh$. Since $F$ is a homeomorphism which preserves the circle $a=0$, induction on $j$ gives $F^j\mathcal B(\mathcal C)=\mathcal B(F^j\mathcal C)$. The measure $\mu$ is preserved, so $\mathcal B(F^j\mathcal C)$ and $\mathcal B(\mathcal C)$ have equal measure. Two disjoint essential curves bound regions one of which contains the other together with a nonempty open set. Hence $F^j\mathcal C$ meets $\mathcal C$. With $j=N$ this is the intersection property required for $G_h$.
+
+\leavevmode\phantomsection\label{par:curve}%
+\emph{The invariant curve of the iterate.} Herman's theorem gives $\psi_h\to0$ in $W^{3,2}$, hence in $C^2$, with invariant graph $w=\psi_h(u)$ for $G_h$. The induced map $f_h(u)=u+\gamma+\psi_h(u)$ is a $C^2$ diffeomorphism of the circle with rotation number $\gamma$, so by Denjoy's theorem \cite{Denjoy} it is topologically conjugate to the rotation by $\gamma$. Let $\mathcal C=\Psi_h^{-1}\Theta_h^{-1}\{w=\psi_h(u)\}$. Then $F^N\mathcal C=\mathcal C$. Solving $\epsilon(I-c_h)+e^{(1)}_h(u,I)=\psi_h(u)$ for $I$ shows that $\mathcal C$ is the graph
+\begin{equation}\label{e:graph}
+a=h\,|K(\theta)|^{-1/3}\bigl(c_h+\chi_h(u(\theta))\bigr),\qquad\chi_h\to0\ \text{ in }C^2.
+\end{equation}
+
+\leavevmode\phantomsection\label{par:one}%
+\emph{From the iterate to the map.} The curve $F\mathcal C$ is essential, meets $\mathcal C$ by the previous paragraph with $j=1$, and satisfies $F^N(F\mathcal C)=F\mathcal C$. The restrictions of $F^N$ to $\mathcal C$ and to $F\mathcal C$ are conjugate to each other through $F$, so both are minimal. Take $z_*\in\mathcal C\cap F\mathcal C$. Its forward orbit under $F^N$ lies in both curves and is dense in both. Hence $F\mathcal C=\mathcal C$. In the coordinate in which $F^N$ on $\mathcal C$ is the rotation by $\gamma$, the homeomorphism $F$ commutes with that rotation, so it is a rotation itself, by an angle $\beta$ with $N\beta=\gamma$ modulo $1$. In particular $\beta$ is irrational. This proves (i), with $g_h(s)$ the right side of \eqref{e:graph} at $\theta=s/L$; the bounds $ch\le g_h\le Ch$ are clear from \eqref{e:graph}.
+
+\leavevmode\phantomsection\label{par:env}%
+\emph{The caustic.} Write $g=g_h$; by \eqref{e:graph} it is $O(h)$ in $C^2$. The direction of the line starting at $x(s)$ is $\phi=\tau(s)+g(s)$. Its derivative $\kappa+g'$ is positive for small $h$, and $\phi$ increases by $2\pi$ when $s$ increases by $L$. So there is exactly one line of the family in each direction $\phi$; let $s(\phi)$ be its starting parameter. Put $v(\phi)=(\cos\phi,\sin\phi)$, $\nu(\phi)=(\sin\phi,-\cos\phi)$ and $P(\phi)=x(s(\phi))\cdot\nu(\phi)$, so that the line is $\{X:X\cdot\nu(\phi)=P(\phi)\}$. Differentiating,
+\begin{equation}\label{e:support}
+P'=x\cdot v+s'\sin g,\qquad P+P''=s'\cos g+\frac{d}{d\phi}\bigl(s'\sin g\bigr),
+\end{equation}
+where $x$, $g$ are taken at $s(\phi)$. Here $s'=1/(\kappa+g')$, and the right side of the second identity is $1/\kappa+O(h)$, which is positive. Therefore
+\[
+Y(\phi)=P(\phi)\,\nu(\phi)+P'(\phi)\,v(\phi)
+\]
+satisfies $Y'=(P+P'')\,v$ and parametrizes a closed strictly convex curve $\Gamma_h$ whose tangent lines are exactly the lines of the family. Its tangent direction is $v(\phi)$ and its curvature is $1/(P+P'')$, which is continuous, so $\Gamma_h$ is of class $C^2$.
+
+The point of contact is $Y(\phi)=x(s(\phi))+\ell\,v(\phi)$ with $\ell=s'\sin g=g/\kappa+O(h^2)>0$. The flight starting at $x(s)$ has arclength $\sigma(s,g)$ and therefore chord length $2g/\kappa+O(h^2)$, so the point of contact lies inside the flight, hence in $D$. This proves (ii). Finally, expanding the boundary to second order at $x(s)$ shows that the distance from $x(s)+\ell v$ to $\partial D$ is
+\[
+\ell\sin g-\tfrac12\kappa\,\ell^2+O(h^3)=\frac{g^2}{2\kappa}+O(h^3),
+\]
+which gives (iii).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:erg}]
+The first statement is part (i) of the theorem, since $g_h\le Ch$. For the second, $T\mathcal B(\mathcal C_h)=\mathcal B(T\mathcal C_h)=\mathcal B(\mathcal C_h)$, and both $\mathcal B(\mathcal C_h)$ and its complement have positive measure.
+\end{proof}
+
+\section{Open problems}\label{s:open}
+\begin{enumerate}
+\item How much of the phase space near $a=0$ do the invariant curves fill, and is the density of their union equal to one, as for Lazutkin's curves? We apply Herman's theorem at one rotation number of bounded type for each $h$, and such numbers have measure zero. Since $e_h\to0$ in every $C^r$ norm, a form of Kolmogorov--Arnold--Moser theory which controls the measure of the curves, for finitely differentiable maps with the intersection property, looks like the natural tool; we have not carried this out.
+\item What smoothness of the table and of the delay is needed? Lemma~\ref{l:near} divides Taylor remainders by powers of $a$, and Proposition~\ref{p:iterate} is used in $C^4$; we have not tried to count the derivatives which this costs.
+\item What happens when $K$ has zeros but is not identically zero? Then $y|K|^{1/3}$ is no longer a first integral across the zeros, orbits of the averaged system can leave every compact set of $\{y>0\}$, and Proposition~\ref{p:iterate} fails.
+\item What happens when $\alpha$ is irrational and $\lambda'(0)=-\frac2L\int_0^L\rho\,ds$? Then $K=0$, the averaged system of first order in $h$ is trivial in the variable $x$, and one has to average to second order. This involves solving an equation over the rotation by $\alpha$, so that arithmetic conditions should enter.
+\item Is there an analogue of Mather's criterion for the non-existence of caustics, as asked in \cite{DGK}? For unbounded delays the results of \cite{BC} point in this direction. Our argument only constructs curves and gives no obstruction.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper are at \url{https://github.com/yspennstate/pensive-billiards-caustics}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. OpenAI Codex agents proposed the statement, proved it for delays which are smooth in the cosine of the angle and made a first search of the literature. A Claude (Anthropic) agent checked the calculations for the expansion of the map and for the averaged system. A Claude Sonnet 5.6 (Anthropic) agent replaced the averaging step by the argument of Section~\ref{s:av}, opened the cited works and wrote the paper with its open problems. A second Claude Sonnet 5.6 agent, separate from the writer, checked the final text.
+
+The question answered here is that of Drivas, Glukhovskiy and Khesin \cite{DGK}; the classical theorem on caustics is due to Lazutkin \cite{Lazutkin}. The proof rests on Herman's invariant curve theorem \cite{Herman}, in the form stated by Lazzarini, Marco and Sauzin \cite{LMS}, and on the theorems of Weyl \cite{Weyl} and Denjoy \cite{Denjoy}. The nearest earlier results on delayed billiards are those of Barbieri and Clarke \cite{BC}. We have not found the theorem in the literature. Bibliographic records were checked by web search, and the statements used from \cite{DGK}, \cite{BC} and \cite{LMS} were read in their arXiv versions. No proof assistant and no computer calculation was used in the proofs. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{BC} \raggedright S.~Barbieri and A.~Clarke, \emph{Existence and nonexistence of invariant curves of coin billiards}, preprint, 2024. \url{https://arxiv.org/abs/2411.13214}
+\bibitem{Denjoy} \raggedright A.~Denjoy, \emph{Sur les courbes d\'efinies par les \'equations diff\'erentielles \`a la surface du tore}, J. Math. Pures Appl. (9) \textbf{11} (1932), 333--375. \url{https://www.numdam.org/item/JMPA_1932_9_11__333_0/}
+\bibitem{DGK} \raggedright T.~D.~Drivas, D.~Glukhovskiy and B.~Khesin, \emph{Pensive billiards, point vortices, and the silver ratio}, Forum Math. Sigma \textbf{13} (2025), e171. \url{https://doi.org/10.1017/fms.2025.10119}, \url{https://arxiv.org/abs/2408.03279}
+\bibitem{Douady} \raggedright R.~Douady, \emph{Applications du th\'eor\`eme des tores invariants}, Th\`ese de 3\`eme cycle, Universit\'e Paris~VII, 1982.
+\bibitem{Herman} \raggedright M.~R.~Herman, \emph{Sur les courbes invariantes par les diff\'eomorphismes de l'anneau}, Vol.~2, Ast\'erisque \textbf{144} (1986). \url{https://www.numdam.org/item/AST_1986__144__1_0/}
+\bibitem{Lazutkin} \raggedright V.~F.~Lazutkin, \emph{The existence of caustics for a billiard problem in a convex domain}, Math. USSR-Izv. \textbf{7} (1973), 185--214. \url{https://doi.org/10.1070/IM1973v007n01ABEH001932}
+\bibitem{LMS} \raggedright L.~Lazzarini, J.-P.~Marco and D.~Sauzin, \emph{Measure and capacity of wandering domains in Gevrey near-integrable exact symplectic systems}, Mem. Amer. Math. Soc. \textbf{257} (2019), no.~1235. \url{https://arxiv.org/abs/1507.02050}
+\bibitem{Weyl} \raggedright H.~Weyl, \emph{\"Uber die Gleichverteilung von Zahlen mod. Eins}, Math. Ann. \textbf{77} (1916), 313--352. \url{https://doi.org/10.1007/BF01475864}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{app:notation}
+\begingroup\small\pdflinkmargin=0pt\relax\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{2.0}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.41\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}}
+Symbol & Meaning & Section & Defined in\\ \hline
+\endhead
+$D$, $\partial D$, $L$, $x(s)$, $s$, $\tau(s)$, $\kappa(s)$, $\rho(s)$ & table; its boundary and length; the point at arclength $s$; tangent angle; curvature; radius of curvature & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:table]{p.~\pageref*{par:table}}\\[4pt]
+$a$, $a_1$, $s_1$, $\lambda$, $T$, $a_*$ & angle with the tangent; reflected angle and endpoint; delay; pensive billiard map; range of smoothness of the delay & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:map]{p.~\pageref*{par:map}}\\[4pt]
+$\theta$, $\T$, $\alpha$, $k$, $K$, $p$, $q$ & scaled arclength; circle; limiting rotation; twist coefficient; its average; numerator and denominator of a rational $\alpha$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[par:K]{p.~\pageref*{par:K}}\\[4pt]
+$\mathcal C_h$, $g_h$, $\Gamma_h$, $h$, $c$, $C$, $h_0$ & invariant curve; its angle function; caustic; size of the angle; constants; range of $h$ & \hyperref[s:intro]{\S\ref*{s:intro}} & \hyperref[t:main]{Thm.~\ref*{t:main}}\\[4pt]
+$F$, $r_1$, $r_2$, $a_0$ & the map in the coordinates $(\theta,a)$; remainders; width of the collar & \hyperref[s:near]{\S\ref*{s:near}} & \hyperref[l:near]{Lemma~\ref*{l:near}}\\[4pt]
+$\sigma$, $\xi$ & arclength of a flight; angle between tangent and chord & \hyperref[s:near]{\S\ref*{s:near}} & \hyperref[par:chord]{p.~\pageref*{par:chord}}\\[4pt]
+$\mu$ & invariant measure $\sin a\,ds\,da$ & \hyperref[s:near]{\S\ref*{s:near}} & \hyperref[par:area]{p.~\pageref*{par:area}}\\[4pt]
+$U$, $d$, $V$, $\omega$, $R_h$, $h_*$, $W$ & domain and dimension; forcing; remainder; range of $h$; averaged field & \hyperref[s:av]{\S\ref*{s:av}} & \hyperref[par:W]{p.~\pageref*{par:W}}\\[4pt]
+$z_0$, $Z_0$, $Z_j$, $Q$, $t$, $\Phi^\varsigma$, $\varsigma$ & initial point; orbit of the recursion; compact set; time horizon; averaged flow and its time & \hyperref[s:av]{\S\ref*{s:av}} & \hyperref[l:av]{Lemma~\ref*{l:av}}\\[4pt]
+$Q_0$, $Q_1$, $\delta$, $M$, $\Lambda$, $m$, $b$, $\zeta_h$, $\Delta_j$ & swept set and its neighbourhood; bounds; block length and start; error terms & \hyperref[s:av]{\S\ref*{s:av}} & \hyperref[par:block]{p.~\pageref*{par:block}}\\[4pt]
+$r$, $\widehat Z_j$, $t_h$, $t'$, $N$ & order of differentiation; orbit with its derivatives; times; number of steps & \hyperref[s:av]{\S\ref*{s:av}} & \hyperref[par:jets]{p.~\pageref*{par:jets}}\\[4pt]
+$\epsilon$, $J_0$, $u$, $I$, $\Psi_h$ & sign of $K$; normalising integral; new angle; scaled action; coordinate change & \hyperref[s:iterate]{\S\ref*{s:iterate}} & \hyperref[par:coords]{p.~\pageref*{par:coords}}\\[4pt]
+$A$, $B$, $E_h$, $e_h$, $x_j$, $y_j$, $z_j$ & annulus; bound; iterate in the new coordinates; its error; co-rotating coordinates of the orbit & \hyperref[s:iterate]{\S\ref*{s:iterate}} & \hyperref[p:iterate]{Prop.~\ref*{p:iterate}}\\[4pt]
+$\gamma$, $G$, $\eta$, $\psi$, $w$ & rotation number; twist map of Herman's theorem; its error; invariant graph; second coordinate & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:herman]{p.~\pageref*{par:herman}}\\[4pt]
+$n$, $c_h$, $\Theta_h$, $G_h$, $\eta_h$ & integer shift; centre of the action; coordinate change; twist map obtained; its error & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:twist]{p.~\pageref*{par:twist}}\\[4pt]
+$\mathcal C$, $\mathcal B(\mathcal C)$ & essential curve; region below it & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:inter]{p.~\pageref*{par:inter}}\\[4pt]
+$\psi_h$, $f_h$, $\chi_h$ & graph of the invariant curve; circle map on it; correction of the graph & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:curve]{p.~\pageref*{par:curve}}\\[4pt]
+$z_*$, $\beta$ & common point; rotation angle of $F$ on the curve & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:one]{p.~\pageref*{par:one}}\\[4pt]
+$\phi$, $s(\phi)$, $v(\phi)$, $\nu(\phi)$, $P$, $Y$, $\ell$ & direction of a line; its starting parameter; unit vector and normal; support function; envelope; distance to contact & \hyperref[s:proof]{\S\ref*{s:proof}} & \hyperref[par:env]{p.~\pageref*{par:env}}\\
+\end{longtable}
+\endgroup
+\end{document}
